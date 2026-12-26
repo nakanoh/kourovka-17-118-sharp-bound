@@ -1,0 +1,77 @@
+name: Lean verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      COMPARATOR_BWRAP: /usr/bin/bwrap
+    steps:
+      - name: Prepare bubblewrap for Lake's sandbox
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends apparmor apparmor-profiles libcap-dev meson ninja-build pkg-config
+          # Match Palomar's pinned release with the fix for GHSA-pxhw-h44j-8pfx.
+          cd "$(mktemp -d)"
+          curl --fail --silent --show-error --location --proto '=https' --retry 3 \
+            -o bubblewrap.tar.xz https://github.com/containers/bubblewrap/releases/download/v0.12.0/bubblewrap-0.12.0.tar.xz
+          echo '9760d007363e3abba7c747489910f9f82d9fca53ba3bd3282e396fa3c97a3314  bubblewrap.tar.xz' | sha256sum -c -
+          tar -xJf bubblewrap.tar.xz
+          cd bubblewrap-0.12.0
+          meson setup build -Dselinux=disabled -Dman=disabled -Dbash_completion=disabled -Dzsh_completion=disabled -Dtests=false
+          ninja -C build
+          sudo install -o root -g root -m 0755 build/bwrap /usr/bin/bwrap
+          # Use Ubuntu's own restricted profile only if the runner needs it.
+          probe() {
+            /usr/bin/bwrap --unshare-all --ro-bind / / --dev /dev --proc /proc --new-session --die-with-parent -- /bin/true
+          }
+          if ! probe; then
+            sudo apparmor_parser -r /usr/share/apparmor/extra-profiles/bwrap-userns-restrict
+            probe
+          fi
+          /usr/bin/bwrap --version
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          auto-config: "false"
+          build: "false"
+          use-github-cache: "false"
+          use-mathlib-cache: "false"
+
+      - name: Fetch the Mathlib cache for imported modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t modules < <(awk '$1=="public" && $2=="import" && $3~/^Mathlib\./ {print $3}' \
+            *.lean Kourovka17118/*.lean | sort -u)
+          test "${#modules[@]}" -gt 0
+          lake exe cache get "${modules[@]}"
+
+      - name: 1. Build the Lean project
+        run: bash scripts/verify.sh build
+
+      - name: 2. Replay with leanchecker and audit axioms
+        run: bash scripts/verify.sh replay
+
+      - name: 3. Compare Challenge and Solution in Lake's sandbox
+        run: bash scripts/compare.sh comparator
+
+      - name: 4. Check the solution export with NanoDa
+        run: bash scripts/compare.sh nanoda
+
+      - name: 5. Check the solution export with con-ron
+        run: bash scripts/compare.sh con-ron
