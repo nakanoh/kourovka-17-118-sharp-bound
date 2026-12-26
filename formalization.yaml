@@ -1,0 +1,126 @@
+version: v0.4
+project:
+  name: "Sharp characteristic subgroup bounds for Kourovka 17.118 with a class bound"
+  description: >-
+    Let p be prime. Suppose a finite p-group G has a subgroup of index p
+    on which every p-th power is the identity. In nilpotency class at most c,
+    there is a characteristic subgroup with the same power identity and
+    index at most p^c. For every p a cyclic fibre product of unitriangular
+    groups has class exactly p and forces index at least p^p. In this
+    example the intersection of all qualifying index-p subgroups is the
+    greatest characteristic subgroup with the power identity and has
+    index p^p. Thus p^p is the least uniform bound in class at most p.
+    No class-independent upper bound is asserted.
+  authors: ["Hirofumi Nakano"]
+  responsible_maintainers: ["Hirofumi Nakano"]
+  license: Apache-2.0
+
+sources:
+  - title: "The Kourovka Notebook"
+    id: "https://arxiv.org/abs/1401.0300v52"
+    type: book
+    location: "Problem 17.118"
+    contributors:
+      - name: "E. I. Khukhro"
+        role: problem-proposer
+    relationship: background
+    note: "Source of the question without a class bound. No solution to that general question is claimed."
+    author_endorsement: not-contacted
+  - title: "Kourovka 13.53・17.118・12.63　部分定理と証明の検討"
+    id: "Kourovka_CFSG_free_notes.md, research draft dated 2026-12-26"
+    location: "Sections 2.1 and 2.2"
+    type: other
+    relationship: formalizes
+    note: >-
+      Unpublished AI-assisted working notes from this project. The relevant arguments
+      are restated in the README. This attribution describes the development history.
+      Independent publication, priority and novelty have not been established.
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Kourovka/17_118.lean"
+    relationship: adapts
+    note: >-
+      The statement follows the group, finiteness, index, power and characteristic
+      predicates of Kourovka.«17.118».kourovka_17_118. The class cap and the
+      extremal assertions are specific to this project. No proof is imported.
+
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D15", "20F18"]
+status:
+  scope: >-
+    Solution.lean and its supporting modules prove all four results from
+    sections 2.1 and 2.2. The four deliberate sorry placeholders in Challenge.lean
+    serve only as Comparator targets and are excluded from the proof counts.
+    The unrestricted problem remains outside this scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Kourovka17118.kourovka_17_118_upper
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kourovka17118.kourovka_17_118_extremal
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kourovka17118.kourovka_17_118_lower
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kourovka17118.kourovka_17_118_optimal
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI ChatGPT"
+      tool_setup: "Informal mathematical exploration and draft proofs under human direction."
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Parallel Lean development, integration and validation with Lean 4.36.0,
+        Mathlib v4.36.0, Lean's kernel replay, axiom audits and local export comparison.
+      prompting_notes: "The human contributor chose the statements, toolchain, acceptance criteria and scope."
+  notes: "AI agents supplied the proof arguments, Lean implementation, documentation and verification scripts."
+fidelity:
+  divergences: >-
+    A uniform bound is proved for groups of bounded nilpotency class. The
+    original quantifier over all finite p-groups without a class cap is not proved.
+    The trivial subgroup is allowed under the power identity. All primes are included.
+review:
+  status: self-assessed
+  notes: >-
+    The producing agents checked the statements and replayed the proofs locally.
+    No independent human review, registry approval or verification of priority is claimed.
+alignment:
+  namespace: Kourovka17118
+  statements:
+    - source: "Section 2.1"
+      lean: Kourovka17118.kourovka_17_118_upper
+      module: Solution
+      status: proved
+    - source: "Section 2.2"
+      lean: Kourovka17118.kourovka_17_118_extremal
+      module: Solution
+      status: proved
+    - source: "Section 2.2"
+      lean: Kourovka17118.kourovka_17_118_lower
+      module: Solution
+      status: proved
+    - source: "Section 2.2"
+      lean: Kourovka17118.kourovka_17_118_optimal
+      module: Solution
+      status: proved
