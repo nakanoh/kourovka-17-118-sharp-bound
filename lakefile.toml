@@ -1,0 +1,22 @@
+name = "kourovka17118"
+version = "1.0.0"
+defaultTargets = ["Solution", "Challenge"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Kourovka17118"
+globs = ["Kourovka17118.+"]
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Challenge"
+# Only the statement module contains the four intentional proof holes.
+moreLeanArgs = ["-Dwarn.sorry=false"]
