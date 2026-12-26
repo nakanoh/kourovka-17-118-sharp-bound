@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Kourovka17118.kourovka_17_118_upper",
+    "Kourovka17118.kourovka_17_118_extremal",
+    "Kourovka17118.kourovka_17_118_lower",
+    "Kourovka17118.kourovka_17_118_optimal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
