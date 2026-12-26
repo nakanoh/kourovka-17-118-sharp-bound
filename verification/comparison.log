@@ -1,0 +1,15 @@
+Challenge export generated.
+Lean default kernel accepts the solution
+Solution export generated.
+Lean default kernel accepts the solution
+Running the local export comparison without bubblewrap. The host blocks NETLINK_ROUTE.
+WARNING: Sandbox disabled, this run is not trustworthy.
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Running the Lean 4.36.0 distribution's NanoDa on the solution export.
+NanoDa exit code 0.
+Running the Lean 4.36.0 distribution's con-ron on the solution export.
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 13926 declarations (--verified)
+con-ron exit code 0.
